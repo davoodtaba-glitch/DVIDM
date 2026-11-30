@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.94
+
+- Resume unfinished downloads from their saved temporary parts when the same link is added again.
+- Recognize Hugging Face Xet CDN links by matching their object digest to the original download. Resuming an existing row uses the more complete matching set of parts.
+- Save the download catalog atomically and recover its previous copy when the primary file is missing or unreadable.
+
 ## 0.5.92
 
 - **Full speed to the end:** when a part finishes, its connection now helps with the largest part still downloading, so speed no longer drops near the end of a large download. This only happens after a part actually completes, and parts smaller than 10 MB are left alone.
