@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.97
+
+- New: Telegram notifications. In Settings you can connect a Telegram bot and receive the app's messages, download completions and failures, and start/pause activity. The bot token is stored encrypted and is never shown again.
+- Download failures are now reported too, with the reason.
+- The file name column can be resized like every other column. Double-click its edge to let it fill the space again, and hover a name to see the full text.
+- The browser selection menu only appears when the selected text actually contains links.
+- Extension updated to 0.5.24.
+
 ## 0.5.94
 
 - Resume unfinished downloads from their saved temporary parts when the same link is added again.

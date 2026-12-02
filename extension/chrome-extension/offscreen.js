@@ -29,7 +29,27 @@ async function copyText(text) {
   }
 }
 
+let retrievingTrack = false;
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (sender.id === chrome.runtime.id && !sender.tab && message?.type === "dvidm-release-media") {
+    URL.revokeObjectURL(message.url);
+    return false;
+  }
+  if (sender.id === chrome.runtime.id && !sender.tab && message?.type === "dvidm-recover-instagram") {
+    if (retrievingTrack) {
+      sendResponse({ error: "Another track is downloading" });
+      return false;
+    }
+    retrievingTrack = true;
+    recoverInstagramTrack(message.entry).then((blob) => {
+      const url = URL.createObjectURL(blob);
+      setTimeout(() => URL.revokeObjectURL(url), 10 * 60 * 1000);
+      sendResponse({ url });
+    }, (error) => sendResponse({ error: error.message })).finally(() => {
+      retrievingTrack = false;
+    });
+    return true;
+  }
   if (!message || message.type !== "dvidm-copy") return;
   copyText(String(message.text || "")).then((ok) => sendResponse({ ok }));
   return true;

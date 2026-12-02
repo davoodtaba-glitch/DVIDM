@@ -1,10 +1,12 @@
 const API = "http://127.0.0.1:52137";
 const sendButton = document.getElementById("send");
 const copyButton = document.getElementById("copy");
+const instagramButton = document.getElementById("instagram");
 const selectionMenuToggle = document.getElementById("selection-menu");
 const statusEl = document.getElementById("status");
 const SEND_LABEL = "Send selected links on page";
 const COPY_LABEL = "Copy selected links";
+const INSTAGRAM_LABEL = instagramButton.textContent;
 const resetTimers = new Map();
 
 async function ping() {
@@ -98,10 +100,17 @@ function collectSelectedLinks(callback) {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
+  chrome.tabs.query({ active: true, currentWindow: true }, ([tab]) => {
+    instagramButton.hidden = !isInstagram(tab?.url);
+  });
   setStatus(await ping());
   chrome.storage.local.get({ dvidmSelectionMenu: true }, (data) => {
     selectionMenuToggle.checked = data.dvidmSelectionMenu !== false;
   });
+});
+
+instagramButton.addEventListener("click", () => {
+  showLabel(instagramButton, "Use Download with DVIDM on the video", 3000, INSTAGRAM_LABEL);
 });
 
 selectionMenuToggle.addEventListener("change", () => {
@@ -192,3 +201,4 @@ function selectLinksInPage() {
   }
   return urls;
 }
+

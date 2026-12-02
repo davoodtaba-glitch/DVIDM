@@ -30,7 +30,14 @@ Sends links and pages to **DV Internet Download Manager** over a localhost-only 
 - **Select text/links on a page**, right-click → “Copy selected links” copies
   the same set to the clipboard, one URL per line.
 - **Right-click the page** → “Send this page to DVIDM”.
+- **Instagram** — the “Download with DVIDM” button appears over the visible
+  video in the feed, a post, or a Reel. Start playback first. The button checks
+  the selected player or its post for an MP4 with audio and saves it in Chrome
+  Downloads. If that file is unavailable, “Record this video with audio” captures
+  playback from the start in real time. Keep the player open until recording ends.
+  Reload open Instagram tabs after updating the extension.
 - **Toolbar popup**:
+  - on Instagram, use “Download with DVIDM” over the player;
   - click “Send selected links on page” to send the selection to DVIDM;
   - or click “Copy selected links” to copy every selected link to the clipboard,
     one URL per line.
@@ -58,6 +65,10 @@ the machine.
 
 - **Offline**: DVIDM is not running, or another program is using port 52137.
 - After updating DVIDM, the extension needs no update.
-- The extension declares `http://127.0.0.1:52137/*` in `host_permissions`.
+- The Instagram widget checks for an audio track in the MP4 before saving.
+  Files are limited to 192 MB. Recording requires a seekable video with audio
+  exposed by Chrome and is limited to 15 minutes of playback.
+- If no media is listed, try opening the Reel directly and playing it again.
 - If the context menu is missing after reloading, disable/enable the extension once;
   menus are recreated on install.
+

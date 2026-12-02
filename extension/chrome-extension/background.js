@@ -1,3 +1,5 @@
+importScripts("instagram.js", "instagram-network.js");
+
 const API = "http://127.0.0.1:52137";
 
 // Settings published by the app. Content scripts ask the worker instead of
@@ -262,6 +264,7 @@ function takeArmed(item) {
 }
 
 chrome.downloads.onCreated.addListener((item) => {
+  if (item.url?.startsWith("blob:" + chrome.runtime.getURL(""))) return;
   if (armedNow(item)) {
     takeArmed(item);
     return;
@@ -271,6 +274,18 @@ chrome.downloads.onCreated.addListener((item) => {
   setTimeout(() => {
     if (armedNow(item)) takeArmed(item);
   }, 400);
+});
+
+chrome.downloads.onChanged.addListener(async ({ id, state }) => {
+  if (state?.current !== "complete" && state?.current !== "interrupted") return;
+  try {
+    const [item] = await chrome.downloads.search({ id });
+    if (item?.url.startsWith("blob:" + chrome.runtime.getURL(""))) {
+      await chrome.runtime.sendMessage({ type: "dvidm-release-media", url: item.url });
+    }
+  } catch {
+    // The offscreen document can already have closed.
+  }
 });
 
 function collectForSelection(info) {
@@ -331,8 +346,8 @@ async function ensureOffscreenDocument() {
   try {
     await chrome.offscreen.createDocument({
       url,
-      reasons: ["CLIPBOARD"],
-      justification: "Copy selected links to the clipboard"
+      reasons: ["CLIPBOARD", "BLOBS"],
+      justification: "Copy selected links and assemble media files from browser responses"
     });
   } catch (err) {
     // A concurrent call may have created it already.

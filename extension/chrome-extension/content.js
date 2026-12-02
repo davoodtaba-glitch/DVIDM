@@ -360,6 +360,12 @@
     const urls = selectionLinks(selection);
     const anchor = selectionAnchor(selection);
     const count = urls.length;
+    // A selection with no links has nothing this menu can act on; the page
+    // itself can still be sent from the right-click menu.
+    if (count === 0 && !anchor) {
+      closeSelectionMenu();
+      return;
+    }
 
     const send = () => {
       closeSelectionMenu();

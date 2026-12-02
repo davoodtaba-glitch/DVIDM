@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "DVIDM Link Helper",
-  "version": "0.5.16",
+  "version": "0.5.24",
   "description": "Send links and pages to DV Internet Download Manager. Hold Ctrl, Alt, Shift or Insert and click a file to download it.",
   "permissions": [
     "contextMenus",
@@ -14,7 +14,10 @@
     "storage"
   ],
   "host_permissions": [
-    "http://127.0.0.1:52137/*"
+    "http://127.0.0.1:52137/*",
+    "https://*.instagram.com/*",
+    "https://*.cdninstagram.com/*",
+    "https://*.fbcdn.net/*"
   ],
   "content_scripts": [
     {
@@ -27,6 +30,11 @@
       ],
       "run_at": "document_start",
       "all_frames": true
+    },
+    {
+      "matches": ["https://*.instagram.com/*"],
+      "js": ["instagram.js", "instagram-transfer.js", "instagram-record.js", "instagram-widget.js"],
+      "run_at": "document_idle"
     }
   ],
   "background": {
@@ -47,3 +55,4 @@
     "128": "icons/icon128.png"
   }
 }
+
